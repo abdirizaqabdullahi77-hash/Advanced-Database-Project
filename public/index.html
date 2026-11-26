@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>SecureDesk | Database Security</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<aside>
+    <h2>◈ SecureDesk</h2>
+    <small>STUDENT RECORDS</small>
+
+    <nav>
+        <button id="navDirectory" class="nav-btn active">▦ Student Directory</button>
+        <button id="navRoles" class="nav-btn">♙ Role-Based Access</button>
+        <button id="navAudit" class="nav-btn">◷ Audit Activity</button>
+    </nav>
+
+    <div class="bottom">
+        BIT3360 · ADVANCED DATABASES<br>
+        Zambia University College of Technology
+    </div>
+</aside>
+
+<main>
+
+<header>
+    <div>
+        <small>DATABASE SECURITY PROTOTYPE</small>
+        <h1>Student records</h1>
+        <p>Secure access to student information and academic marks.</p>
+    </div>
+    <button id="logout" class="hide">Log out</button>
+</header>
+
+<!-- LOGIN PAGE -->
+
+<section id="login" class="panel login">
+    <div class="symbol">⌑</div>
+    <h2>Welcome back</h2>
+    <p>Sign in with a MySQL demo account.</p>
+
+    <label for="username">Username</label>
+    <input id="username" placeholder="Enter username">
+
+    <label for="password">Password</label>
+    <input id="password" type="password" placeholder="Password">
+
+   <button type="button" id="sign">Sign in securely</button>
+
+    <div class="demo">
+        DEMO ACCOUNTS<br>
+        viewer / Viewer@123<br>
+        registrar / Registrar@123<br>
+        admin_demo / Admin@123<br>
+        <small>Viewer is linked to sample student ZUT001.</small>
+    </div>
+
+    <p id="err" class="error"></p>
+</section>
+
+<!-- MAIN WORKSPACE -->
+
+<section id="workspace" class="hide">
+
+    <!-- STUDENT DIRECTORY -->
+
+    <section id="directoryPage">
+
+        <div class="stats">
+            <article>
+                <small>RECORDS VISIBLE TO YOU</small>
+                <h2 id="count">0</h2>
+                Student record(s)
+            </article>
+
+            <article>
+                <small>YOUR ROLE</small>
+                <h2 id="role">—</h2>
+                Database permissions
+            </article>
+
+            <article>
+                <small>SECURITY</small>
+                <h2 class="green">Active</h2>
+                MySQL access controls
+            </article>
+        </div>
+
+        <div class="notice hide" id="viewerNote">
+            Student view: you can only see the record assigned to your account.
+            Contact the registrar if your details need correction.
+        </div>
+
+        <div class="row">
+            <div>
+                <h2 id="directoryTitle">Student directory</h2>
+                <p id="directoryHint">Actions are controlled by your assigned permissions.</p>
+            </div>
+            <button id="toggle">＋ Add student</button>
+        </div>
+
+        <div id="form" class="panel hide">
+            <h3 id="formTitle">Add a student</h3>
+
+            <div class="grid">
+                <input id="no" placeholder="Student number">
+                <input id="name" placeholder="Full name">
+                <input id="prog" placeholder="Programme">
+                <input id="email" type="email" placeholder="Email">
+                <input id="marks" type="number" min="0" max="100" step="0.01" placeholder="Marks (0–100)">
+            </div>
+
+            <button id="save">Save student</button>
+            <button id="cancel" class="secondary">Cancel</button>
+        </div>
+
+        <div class="panel">
+            <b>Student information and marks</b>
+            <button id="refresh" class="link">Refresh</button>
+
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>ID</th>
+                            <th>STUDENT NO.</th>
+                            <th>FULL NAME</th>
+                            <th>PROGRAMME</th>
+                            <th>EMAIL</th>
+                            <th>MARKS</th>
+                            <th>ACTION</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rows"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <p id="msg" role="status"></p>
+    </section>
+
+    <!-- ROLE-BASED ACCESS PAGE -->
+
+    <section id="rolesPage" class="hide">
+
+        <div class="panel">
+            <h2>Role-Based Access Control</h2>
+            <p>Different users have different permissions depending on their assigned roles.</p>
+
+            <div class="scroll">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>USER ROLE</th>
+                            <th>VIEW</th>
+                            <th>ADD</th>
+                            <th>EDIT</th>
+                            <th>DELETE</th>
+                            <th>AUDIT LOG</th>
+                        </tr>
+                    </thead>
+
+                    <tbody>
+                        <tr>
+                            <td>Viewer</td>
+                            <td>Assigned record</td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+
+                        <tr>
+                            <td>Registrar</td>
+                            <td>All records</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>No</td>
+                            <td>No</td>
+                        </tr>
+
+                        <tr>
+                            <td>Administrator</td>
+                            <td>All records</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                            <td>Yes</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="notice">
+            Security principle: Least Privilege. Each user receives only the permissions required for their responsibilities.
+        </div>
+
+    </section>
+
+    <!-- AUDIT ACTIVITY PAGE -->
+
+    <section id="auditPage" class="hide">
+
+        <div id="auditPanel" class="panel">
+            <h2>Audit Activity</h2>
+            <p>Monitor important activities performed within the system.</p>
+
+            <button id="audit">View audit log</button>
+
+            <button id="refreshAudit" class="secondary">Refresh log</button>
+
+            <div id="logs"></div>
+        </div>
+
+    </section>
+
+</section>
+
+<footer>
+    Sample data only · Classroom demonstration · Do not deploy demo credentials publicly
+</footer>
+
+</main>
+
+<script src="app.js"></script>
+
+</body>
+</html>
